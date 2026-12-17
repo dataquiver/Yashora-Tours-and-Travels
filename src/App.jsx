@@ -332,7 +332,7 @@ function Why({ onLead }) {
           <button className="btn dark" onClick={() => onLead({ source: 'Why section' })}>Book now <ArrowRight size={18} /></button>
         </Reveal>
         <Reveal as="figure" delay={0.12}>
-          <img src={px(39416598, 1000)} alt="Black leather captain seats inside a luxury van" loading="lazy" />
+          <img src={`${import.meta.env.BASE_URL}why-suitcase.jpg`} alt="Yellow suitcase opening onto world landmarks with a plane taking off" width="1080" height="1350" loading="lazy" />
           <div className="badge"><ShieldCheck size={28} /><div><b>Safety first</b><small>Seatbelts in every row and a trip manager on call</small></div></div>
         </Reveal>
       </div>

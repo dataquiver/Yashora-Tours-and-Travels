@@ -209,12 +209,13 @@ p { margin: 0; }
 .ticks b { font-size: 18px; }
 .ticks span { font-size: 15px; color: #3b3a2a; }
 .why figure { margin: 0; position: relative; }
-.why figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; }
+.why figure img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; box-shadow: 0 30px 60px -30px rgba(31,39,49,0.55); animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); } }
 .why figure .badge { position: absolute; left: -18px; bottom: 28px; background: var(--ink); color: var(--white); padding: 16px 20px; border-radius: 18px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 40px -20px #000; max-width: 260px; }
 .why figure .badge svg { color: var(--sun); flex: none; }
 .why figure .badge b { display: block; }
 .why figure .badge small { color: #b9c6d3; }
-@media (max-width: 860px) { .why .wrap { grid-template-columns: minmax(0, 1fr); } .why figure .badge { left: 12px; } .why figure img { aspect-ratio: 4 / 3; } }
+@media (max-width: 860px) { .why .wrap { grid-template-columns: minmax(0, 1fr); } .why figure .badge { left: 12px; } .why figure img { aspect-ratio: 4 / 5; } }
 
 /* brands */
 .brands { background: var(--white); }
