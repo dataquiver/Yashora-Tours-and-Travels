@@ -34,5 +34,24 @@ export const OFFERS = [
   { cat: 'Hotels', title: 'Mountain stays in Manali', note: 'Breakfast and late checkout', code: 'HILLSTAY', id: 32464426 },
 ]
 
-export const AIRLINES = ['IndiGo', 'Air India', 'Akasa Air', 'SpiceJet', 'Emirates', 'Singapore Airlines', 'Qantas', 'Qatar Airways']
-export const HOTELS = ['Taj Hotels', 'The Oberoi', 'ITC Hotels', 'Marriott Bonvoy', 'Hyatt', 'Radisson', 'Accor', 'Hilton']
+// Brand-coloured wordmarks (typeset, not official logo files). f: font style key.
+export const AIRLINES = [
+  { n: 'IndiGo', c: '#001B94', f: 'air' },
+  { n: 'Air India', c: '#DA0E29', f: 'air' },
+  { n: 'Akasa Air', c: '#FF6D38', f: 'air' },
+  { n: 'SpiceJet', c: '#E4002B', f: 'air' },
+  { n: 'Emirates', c: '#C8102E', f: 'serif' },
+  { n: 'Singapore Airlines', c: '#1D2F6F', f: 'serif', a: '#F99F1C' },
+  { n: 'Qantas', c: '#E40000', f: 'air' },
+  { n: 'Qatar Airways', c: '#5C0632', f: 'serif' },
+]
+export const HOTELS = [
+  { n: 'Taj', c: '#A6812F', f: 'lux' },
+  { n: 'The Oberoi', c: '#1A1A1A', f: 'lux' },
+  { n: 'ITC Hotels', c: '#7A2E1D', f: 'lux' },
+  { n: 'Marriott Bonvoy', c: '#1C1C1C', f: 'air', a: '#FF8D6B' },
+  { n: 'Hyatt', c: '#0B5394', f: 'air' },
+  { n: 'Radisson', c: '#0033A0', f: 'air' },
+  { n: 'Accor', c: '#050033', f: 'lux', a: '#C9A55C' },
+  { n: 'Hilton', c: '#002F61', f: 'lux' },
+]

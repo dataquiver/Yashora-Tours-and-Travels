@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import {
   ArrowRight, BadgeIndianRupee, Briefcase, Building2, Car, Check, ChevronLeft, ChevronRight, Headphones,
   Hotel, Luggage, Mail, Menu, MessageCircle, Phone, Plane, PlaneTakeoff, ShieldCheck, Snowflake, TreePalm, Users, X,
@@ -169,7 +169,7 @@ function Search({ onLead }) {
           </motion.div>
         </AnimatePresence>
       </div>
-      <button className="btn go" type="submit">SEARCH</button>
+      <button className="btn go shine" type="submit">SEARCH</button>
     </motion.form>
   )
 }
@@ -350,7 +350,11 @@ function Brands() {
     <div className="brand-row">
       <h4><I size={20} />{title}</h4>
       <div className={`marquee ${rev ? 'rev' : ''}`}>
-        <div className="track">{[...items, ...items].map((n, i) => <span className="wordmark" key={i} aria-hidden={i >= items.length}>{n}</span>)}</div>
+        <div className="track">{[...items, ...items].map((b, i) => (
+          <span className={`wordmark ${b.f}`} key={i} aria-hidden={i >= items.length} style={{ '--bc': b.c, '--ba': b.a || b.c }}>
+            <i />{b.n}
+          </span>
+        ))}</div>
       </div>
     </div>
   )
@@ -496,6 +500,12 @@ function Leads() {
   )
 }
 
+function Progress() {
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 })
+  return <motion.div className="progress" style={{ scaleX }} />
+}
+
 export default function App() {
   const [lead, setLead] = useState(null)
   const [hash, setHash] = useState(location.hash)
@@ -517,6 +527,7 @@ export default function App() {
   if (hash === '#leads') return (<><Nav onLead={setLead} /><Leads /></>)
   return (
     <>
+      <Progress />
       <Nav onLead={setLead} />
       <main>
         <Hero onLead={setLead} />
@@ -529,7 +540,7 @@ export default function App() {
         <Enquire />
       </main>
       <Footer />
-      <button className="btn dark fab" onClick={() => setLead({ source: 'Floating button' })}><Phone size={18} /> Get a callback</button>
+      <button className="btn dark fab pulse" onClick={() => setLead({ source: 'Floating button' })}><Phone size={18} /> Get a callback</button>
       <AnimatePresence>{lead && <Modal data={lead} onClose={close} />}</AnimatePresence>
     </>
   )
