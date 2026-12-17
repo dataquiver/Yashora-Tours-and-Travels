@@ -36,15 +36,11 @@ function Reveal({ children, delay = 0, y = 18, className, as = 'div', ...rest })
   )
 }
 
-function Logo() {
+function Logo({ variant = 'light' }) {
   return (
     <a className="logo" href="#top" aria-label="Yashora Tours and Travels home">
-      <svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="20" fill="#FFC400" />
-        <path d="M20 9c-4.7 0-8.4 3.6-8.4 8.2 0 6 8.4 14 8.4 14s8.4-8 8.4-14C28.4 12.6 24.7 9 20 9Z" fill="#1F2731" />
-        <circle cx="20" cy="17.3" r="3.2" fill="#FFC400" />
-      </svg>
-      <span><b>YASHORA</b><small>TOURS &amp; TRAVELS</small></span>
+      <img src={`${import.meta.env.BASE_URL}logo-${variant}.png`} alt="Yashora" width="640" height="225" />
+      <small>TOURS &amp; TRAVELS</small>
     </a>
   )
 }
