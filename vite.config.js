@@ -1,8 +1,8 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// Served from https://<user>.github.io/yashora-tours/
+// Served from https://dataquiver.github.io/Yashora-Tours-and-Travels/
 export default defineConfig({
   plugins: [react()],
-  base: '/yashora-tours/',
+  base: '/Yashora-Tours-and-Travels/',
 })
